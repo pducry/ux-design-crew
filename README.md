@@ -1,30 +1,30 @@
-# UX Design Crew
+# 🎨 UX Design Crew
 
-Sistema multi-agente para Claude Code que analisa fluxos, telas e problemas de UX em fintechs, produzindo um relatorio completo com diagnostico, benchmarks, recomendacoes praticas, propostas visuais e hipoteses de experimentacao.
+> 🤖 Sistema multi-agente para Claude Code que analisa fluxos, telas e problemas de UX em fintechs, produzindo um relatório completo com diagnóstico, benchmarks, recomendações práticas, propostas visuais e hipóteses de experimentação.
 
-## O que faz
+## ✨ O que faz
 
 Dado um fluxo, tela ou problema de UX, o sistema:
 
-1. **Classifica** o input (tipo, artefato, escopo)
-2. **Despacha 6 agentes especializados** em 2 ondas paralelas
-3. **Sintetiza** e detecta contradicoes entre agentes
-4. **Aplica quality gate** com scorecard de 8 dimensoes
-5. **Compila** um relatorio HTML publicavel com 10 secoes
-6. **Persiste** benchmarks e historico para reuso futuro
+1. 🔍 **Classifica** o input (tipo, artefato, escopo)
+2. 🚀 **Despacha 6 agentes especializados** em 2 ondas paralelas
+3. 🔗 **Sintetiza** e detecta contradições entre agentes
+4. ✅ **Aplica quality gate** com scorecard de 8 dimensões
+5. 📄 **Compila** um relatório HTML publicável com 10 seções
+6. 💾 **Persiste** benchmarks e histórico para reuso futuro
 
-## Agentes
+## 🧠 Agentes
 
 | Agente | Papel |
 |--------|-------|
-| **ux-pesquisador** | Benchmarks competitivos e tendencias de mercado |
-| **ux-analista-heuristico** | Avaliacao heuristica, acessibilidade, UX writing |
-| **ux-estrategista** | Oportunidades de negocio, hipoteses A/B, priorizacao RICE |
-| **ux-designer-criativo** | Propostas visuais em HTML/CSS com tokens Andes X |
-| **ux-critico** | Quality gate com scorecard de 8 dimensoes |
-| **ux-compilador** | Relatorio HTML publicavel via GitHub Pages |
+| 🔬 **ux-pesquisador** | Benchmarks competitivos e tendências de mercado |
+| 📋 **ux-analista-heuristico** | Avaliação heurística, acessibilidade, UX writing |
+| 📊 **ux-estrategista** | Oportunidades de negócio, hipóteses A/B, priorização RICE |
+| 🎨 **ux-designer-criativo** | Propostas visuais em HTML/CSS com tokens Andes X |
+| 🧐 **ux-critico** | Quality gate com scorecard de 8 dimensões |
+| 📦 **ux-compilador** | Relatório HTML publicável via GitHub Pages |
 
-## Instalacao
+## 📥 Instalação
 
 ```bash
 git clone <repo-url> ux-design-crew
@@ -34,11 +34,11 @@ chmod +x install.sh
 ```
 
 O instalador copia os arquivos para:
-- `~/.claude/skills/ux-design-crew/` (skill + referencias + template)
-- `~/.claude/agents/` (6 agentes)
-- `~/Desktop/ux-crew-reports/` (diretorio de output local)
+- 🗂️ `~/.claude/skills/ux-design-crew/` (skill + referências + template)
+- 🤖 `~/.claude/agents/` (6 agentes)
+- 📁 `~/Desktop/ux-crew-reports/` (diretório de output local)
 
-## Uso
+## 🚀 Uso
 
 No Claude Code:
 
@@ -46,75 +46,77 @@ No Claude Code:
 /ux-design-crew
 ```
 
-Ou simplesmente envie uma tela, link do Figma ou descricao de problema de UX — o skill e ativado automaticamente.
+Ou simplesmente envie uma tela, link do Figma ou descrição de problema de UX — o skill é ativado automaticamente.
 
-### Exemplos de input
+### 💡 Exemplos de input
 
-- Screenshot de tela de onboarding
-- Link do Figma: `https://www.figma.com/design/...`
-- "A taxa de conversao do cadastro de Pix esta em 23%"
-- "Revisa o fluxo de abertura de conta"
-- "Reescreve o copy dessa tela de empty state"
+- 📸 Screenshot de tela de onboarding
+- 🔗 Link do Figma: `https://www.figma.com/design/...`
+- 📉 "A taxa de conversão do cadastro de Pix está em 23%"
+- 🔄 "Revisa o fluxo de abertura de conta"
+- ✏️ "Reescreve o copy dessa tela de empty state"
 
-## Dependencias
+## 📦 Dependências
 
-### Obrigatorias
+### ⚠️ Obrigatórias
 - **Claude Code** com modelo Opus
 - **Plugin Superpowers** (`claude plugin add superpowers@claude-plugins-official`)
 
-### Opcionais
-- **Plugin Figma MCP** — para analise direta de links Figma
-- **GitHub CLI (gh)** — para publicar relatorios via GitHub Pages
+### 🔌 Opcionais
+- **Plugin Figma MCP** — para análise direta de links Figma
+- **GitHub CLI (gh)** — para publicar relatórios via GitHub Pages
 
-### Publicar relatorios online
+### 🌐 Publicar relatórios online
 
 ```bash
 gh repo create ux-design-crew-reports --public
 ```
 
-Relatorios serao publicados automaticamente em:
+Relatórios serão publicados automaticamente em:
 `https://<seu-usuario>.github.io/ux-design-crew-reports/`
 
-## Customizacao
+## 🔧 Customização
 
-### Adaptar para outro produto/design system
+### 🏗️ Adaptar para outro produto/design system
 
-Os arquivos de referencia sao modulares. Para adaptar:
+Os arquivos de referência são modulares. Para adaptar:
 
-1. **`references/fintech-context.md`** — Contexto do produto, marca, publico
-2. **`references/ux-writing-mp.md`** — Biblioteca de copy e tom de voz
-3. **`references/andes-tokens.md`** — Tokens do design system
-4. **`references/andes-decision-tree.md`** — Arvore de decisao de componentes
-5. **`references/ab-testing.md`** — Framework de hipoteses A/B
-6. **`references/fintech-onboarding-analyzer-kb.md`** — Heuristicas e criterios de avaliacao
+| # | Arquivo | Conteúdo |
+|---|---------|----------|
+| 1 | `references/fintech-context.md` | 🏢 Contexto do produto, marca, público |
+| 2 | `references/ux-writing-mp.md` | ✍️ Biblioteca de copy e tom de voz |
+| 3 | `references/andes-tokens.md` | 🎨 Tokens do design system |
+| 4 | `references/andes-decision-tree.md` | 🌳 Árvore de decisão de componentes |
+| 5 | `references/ab-testing.md` | 🧪 Framework de hipóteses A/B |
+| 6 | `references/fintech-onboarding-analyzer-kb.md` | 📐 Heurísticas e critérios de avaliação |
 
-Substitua o conteudo desses arquivos pelo do seu produto mantendo a mesma estrutura.
+Substitua o conteúdo desses arquivos pelo do seu produto mantendo a mesma estrutura.
 
-### Trocar modelo dos agentes
+### ⚡ Trocar modelo dos agentes
 
-Cada agente tem `model: opus` no frontmatter. Troque para `sonnet` se quiser reducao de custo (com trade-off em qualidade).
+Cada agente tem `model: opus` no frontmatter. Troque para `sonnet` se quiser redução de custo (com trade-off em qualidade).
 
-## Estrutura do repo
+## 🗂️ Estrutura do repo
 
 ```
 ux-design-crew/
-├── README.md
-├── install.sh
-├── skills/
+├── 📄 README.md
+├── ⚙️ install.sh
+├── 🧩 skills/
 │   └── ux-design-crew/
-│       ├── SKILL.md                              # Orquestrador (7 fases)
+│       ├── SKILL.md                              # 🎯 Orquestrador (7 fases)
 │       ├── references/
-│       │   ├── fintech-context.md                # Contexto do produto
-│       │   ├── benchmark-cache.md                # Cache acumulativo
-│       │   ├── analysis-history.md               # Historico de analises
-│       │   ├── ux-writing-mp.md                  # Biblioteca de copy
-│       │   ├── andes-decision-tree.md            # Arvore de decisao
-│       │   ├── andes-tokens.md                   # Design tokens
-│       │   ├── ab-testing.md                     # Framework A/B
-│       │   └── fintech-onboarding-analyzer-kb.md # Heuristicas fintech
+│       │   ├── fintech-context.md                # 🏢 Contexto do produto
+│       │   ├── benchmark-cache.md                # 💾 Cache acumulativo
+│       │   ├── analysis-history.md               # 📜 Histórico de análises
+│       │   ├── ux-writing-mp.md                  # ✍️ Biblioteca de copy
+│       │   ├── andes-decision-tree.md            # 🌳 Árvore de decisão
+│       │   ├── andes-tokens.md                   # 🎨 Design tokens
+│       │   ├── ab-testing.md                     # 🧪 Framework A/B
+│       │   └── fintech-onboarding-analyzer-kb.md # 📐 Heurísticas fintech
 │       └── template/
-│           └── report-template.html              # Template do relatorio
-└── agents/
+│           └── report-template.html              # 📄 Template do relatório
+└── 🤖 agents/
     ├── ux-pesquisador.md
     ├── ux-analista-heuristico.md
     ├── ux-estrategista.md
@@ -123,21 +125,23 @@ ux-design-crew/
     └── ux-compilador.md
 ```
 
-## Relatorio de output
+## 📊 Relatório de output
 
-O relatorio HTML gerado contem 10 secoes:
+O relatório HTML gerado contém 10 seções:
 
-1. Diagnostico de Usabilidade
-2. Diagnostico de Conteudo
-3. Score por Tela
-4. Benchmarks
-5. Recomendacoes Praticas
-6. Propostas Visuais (HTML/CSS interativo)
-7. Hipoteses de Experimentacao
-8. Mapa de Rastreabilidade (friccao → hipotese → proposta → RICE)
-9. Scorecard de Qualidade
-10. Notas do Critico
+| # | Seção | Descrição |
+|---|-------|-----------|
+| 1 | 🩺 Diagnóstico de Usabilidade | Avaliação heurística completa |
+| 2 | ✍️ Diagnóstico de Conteúdo | Análise de UX writing e tom de voz |
+| 3 | 📈 Score por Tela | Pontuação numérica por dimensão |
+| 4 | 🏆 Benchmarks | Comparação com fintechs de referência |
+| 5 | 🎯 Recomendações Práticas | Ações priorizadas por RICE |
+| 6 | 🎨 Propostas Visuais | HTML/CSS interativo com tokens do DS |
+| 7 | 🧪 Hipóteses de Experimentação | A/B tests com mecanismo causal |
+| 8 | 🔗 Mapa de Rastreabilidade | Fricção → hipótese → proposta → RICE |
+| 9 | ✅ Scorecard de Qualidade | Avaliação cruzada de 8 dimensões |
+| 10 | 🧐 Notas do Crítico | Contradições, riscos, perspectivas |
 
-## Licenca
+## 📄 Licença
 
 MIT
