@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITULO}} — UX Design Crew</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a2e; background: #fafafa; line-height: 1.6; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header { background: #009ee3; color: white; padding: 48px 0 32px; }
+    header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; opacity: 0.9; margin-bottom: 24px; }
+    .meta span { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 16px; }
+    .preview { background: rgba(0,0,0,0.1); border-radius: 8px; padding: 16px; margin-top: 16px; }
+    .preview img { max-width: 100%; border-radius: 4px; }
+    nav { background: white; border-bottom: 1px solid #e0e0e0; padding: 12px 0; position: sticky; top: 0; z-index: 100; }
+    nav .container { display: flex; gap: 8px; overflow-x: auto; }
+    nav a { text-decoration: none; color: #555; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 20px; white-space: nowrap; transition: all 0.2s; }
+    nav a:hover, nav a.active { background: #009ee3; color: white; }
+    section { background: white; margin: 24px 0; border-radius: 12px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    section h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; color: #1a1a2e; }
+    section .section-number { font-size: 13px; color: #009ee3; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    section h3 { font-size: 17px; font-weight: 600; margin: 24px 0 12px; color: #333; }
+    section p { margin-bottom: 12px; color: #444; }
+    section ul, section ol { margin: 12px 0 12px 24px; color: #444; }
+    section li { margin-bottom: 8px; }
+    section table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    section th { background: #f5f5f5; text-align: left; padding: 10px 12px; font-weight: 600; border-bottom: 2px solid #e0e0e0; }
+    section td { padding: 10px 12px; border-bottom: 1px solid #eee; }
+    .severity { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .severity.critico { background: #fee2e2; color: #dc2626; }
+    .severity.alto { background: #fff3cd; color: #b45309; }
+    .severity.medio { background: #e0f2fe; color: #0369a1; }
+    .severity.baixo { background: #f0fdf4; color: #15803d; }
+    .priority { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .priority.quickwin { background: #d1fae5; color: #065f46; }
+    .priority.evolucao { background: #e0f2fe; color: #0369a1; }
+    .priority.redesign { background: #fae8ff; color: #86198f; }
+    .proposal { border: 2px solid #e5e7eb; border-radius: 12px; padding: 24px; margin: 16px 0; }
+    .proposal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .proposal-label { background: #009ee3; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+    .proposal-frame { border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; background: white; }
+    .section-unavailable { background: #f9fafb; border: 1px dashed #d1d5db; border-radius: 8px; padding: 24px; text-align: center; color: #6b7280; }
+    footer { text-align: center; padding: 32px 0; color: #999; font-size: 13px; }
+    footer a { color: #009ee3; text-decoration: none; }
+    @media (max-width: 640px) {
+      header h1 { font-size: 22px; }
+      section { padding: 20px; margin: 16px 0; }
+      nav a { font-size: 12px; padding: 4px 10px; }
+    }
+    .traceability-chain { background: #f8fafc; border-left: 3px solid #009ee3; padding: 16px 20px; margin: 12px 0; border-radius: 0 8px 8px 0; font-size: 14px; }
+    .traceability-chain .chain-step { margin: 4px 0; padding-left: 16px; color: #444; }
+    .traceability-chain .chain-step::before { content: "→ "; color: #009ee3; font-weight: 600; }
+    .quality-warning { background: #fff8e1; border: 1px solid #ffcc02; border-radius: 8px; padding: 16px; margin: 16px 0; color: #7a6200; }
+    .score-cell { text-align: center; font-weight: 600; }
+    .score-cell.high { color: #15803d; }
+    .score-cell.mid { color: #b45309; }
+    .score-cell.low { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>{{TITULO}}</h1>
+      <div class="meta">
+        <span>{{DATA}}</span>
+        <span>Tipo: {{TIPO}}</span>
+        <span>Escopo: {{ESCOPO}}</span>
+      </div>
+      <div class="preview">{{PREVIEW}}</div>
+    </div>
+  </header>
+  <nav>
+    <div class="container">
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#conteudo">Conteúdo</a>
+      <a href="#score-tela">Score por Tela</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#recomendacoes">Recomendações</a>
+      <a href="#propostas">Propostas Visuais</a>
+      <a href="#hipoteses">Hipóteses</a>
+      <a href="#rastreabilidade">Rastreabilidade</a>
+      <a href="#scorecard">Scorecard</a>
+      <a href="#critico">Notas do Crítico</a>
+    </div>
+  </nav>
+  <main class="container">
+    <section id="diagnostico">
+      <div class="section-number">Seção 1</div>
+      <h2>Diagnóstico de Usabilidade</h2>
+      {{DIAGNOSTICO}}
+    </section>
+    <section id="conteudo">
+      <div class="section-number">Seção 2</div>
+      <h2>Diagnóstico de Conteúdo</h2>
+      {{DIAGNOSTICO_CONTEUDO}}
+    </section>
+    <section id="score-tela">
+      <div class="section-number">Seção 3</div>
+      <h2>Score por Tela</h2>
+      {{SCORE_POR_TELA}}
+    </section>
+    <section id="benchmarks">
+      <div class="section-number">Seção 4</div>
+      <h2>Benchmarks</h2>
+      {{BENCHMARKS}}
+    </section>
+    <section id="recomendacoes">
+      <div class="section-number">Seção 5</div>
+      <h2>Recomendações Práticas</h2>
+      {{RECOMENDACOES}}
+    </section>
+    <section id="propostas">
+      <div class="section-number">Seção 6</div>
+      <h2>Propostas Visuais</h2>
+      {{PROPOSTAS_VISUAIS}}
+    </section>
+    <section id="hipoteses">
+      <div class="section-number">Seção 7</div>
+      <h2>Hipóteses de Experimentação</h2>
+      {{HIPOTESES}}
+    </section>
+    <section id="rastreabilidade">
+      <div class="section-number">Seção 8</div>
+      <h2>Mapa de Rastreabilidade</h2>
+      {{RASTREABILIDADE}}
+    </section>
+    <section id="scorecard">
+      <div class="section-number">Seção 9</div>
+      <h2>Scorecard de Qualidade</h2>
+      {{SCORECARD}}
+    </section>
+    <section id="critico">
+      <div class="section-number">Seção 10</div>
+      <h2>Notas do Crítico</h2>
+      {{NOTAS_CRITICO}}
+    </section>
+  </main>
+  <footer>
+    <p>Gerado por <strong>UX Design Crew</strong> em {{DATA}}</p>
+    <p>Powered by <a href="https://claude.ai/code">Claude Code</a></p>
+  </footer>
+</body>
+</html>
