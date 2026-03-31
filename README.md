@@ -24,19 +24,145 @@ Dado um fluxo, tela ou problema de UX, o sistema:
 | 🧐 **ux-critico** | Quality gate com scorecard de 8 dimensões |
 | 📦 **ux-compilador** | Relatório HTML publicável via GitHub Pages |
 
-## 📥 Instalação
+## 📥 Pré-requisitos
+
+Antes de instalar, certifique-se de ter:
+
+| Requisito | Como verificar | Como instalar |
+|-----------|---------------|---------------|
+| 🖥️ **Claude Code** | `claude --version` | [claude.ai/code](https://claude.ai/code) |
+| 🔑 **Conta Anthropic** com acesso a Opus | Verificar no dashboard | [console.anthropic.com](https://console.anthropic.com) |
+| 🐙 **Git** | `git --version` | `brew install git` (macOS) ou [git-scm.com](https://git-scm.com) |
+
+### 🔌 Plugins Claude Code (instalar antes do primeiro uso)
 
 ```bash
-git clone <repo-url> ux-design-crew
+# Obrigatório — orquestração de agentes
+claude plugin add superpowers@claude-plugins-official
+
+# Opcional — análise direta de links Figma
+claude plugin add figma@claude-plugins-official
+```
+
+## 📥 Instalação
+
+### 1️⃣ Clonar o repositório
+
+```bash
+git clone https://github.com/pducry/ux-design-crew.git
 cd ux-design-crew
+```
+
+> 💡 **Usando GitHub Enterprise?** Se seu repo está num GitHub Enterprise (ex: `github.meli.com`), ajuste a URL:
+> ```bash
+> git clone https://github.meli.com/<org>/ux-design-crew.git
+> ```
+
+### 2️⃣ Rodar o instalador
+
+```bash
 chmod +x install.sh
 ./install.sh
 ```
 
 O instalador copia os arquivos para:
-- 🗂️ `~/.claude/skills/ux-design-crew/` (skill + referências + template)
-- 🤖 `~/.claude/agents/` (6 agentes)
-- 📁 `~/Desktop/ux-crew-reports/` (diretório de output local)
+- 🗂️ `~/.claude/skills/ux-design-crew/` — skill + referências + template
+- 🤖 `~/.claude/agents/` — 6 definições de agentes
+- 📁 `~/Desktop/ux-crew-reports/` — diretório de output local
+
+> ⚠️ Se já existirem arquivos com o mesmo nome, o instalador cria **backups automáticos** (`.backup`) antes de sobrescrever.
+
+### 3️⃣ Verificar instalação
+
+Abra o Claude Code e teste:
+```
+/ux-design-crew
+```
+
+Se o skill for reconhecido, você verá a classificação de input. Pronto! ✅
+
+## 🔐 Configuração de contas e autenticação
+
+### 🐙 GitHub CLI (para publicar relatórios)
+
+O sistema publica relatórios via GitHub Pages. Para isso, configure o `gh`:
+
+```bash
+# Instalar GitHub CLI (se não tem)
+brew install gh          # macOS
+# ou: sudo apt install gh  # Linux
+
+# Autenticar
+gh auth login
+```
+
+Durante o login, escolha:
+- **GitHub.com** (conta pessoal) ou **GitHub Enterprise Server** (conta corporativa)
+- **HTTPS** como protocolo
+- **Login with a web browser** é o mais simples
+
+#### 🏢 Conta corporativa / GitHub Enterprise
+
+Se você usa GitHub Enterprise (ex: MercadoLibre):
+
+```bash
+# Autenticar no GitHub Enterprise
+gh auth login --hostname github.meli.com
+
+# Verificar contas autenticadas
+gh auth status
+```
+
+#### 👥 Múltiplas contas GitHub
+
+Se você tem conta pessoal E corporativa:
+
+```bash
+# Ver todas as contas logadas
+gh auth status
+
+# Trocar conta ativa
+gh auth switch
+
+# Autenticar conta adicional
+gh auth login
+```
+
+> 💡 O `gh` suporta múltiplas contas simultaneamente. Use `gh auth switch` para alternar antes de publicar.
+
+### 🎨 Figma MCP (para análise de links Figma)
+
+Se instalou o plugin Figma, ele pedirá autenticação na primeira vez que você enviar um link do Figma. Siga as instruções no terminal — normalmente é um login via browser.
+
+> ⚠️ **Figma é opcional.** Sem ele, você ainda pode analisar screenshots e descrições textuais normalmente.
+
+## 🌐 Publicar relatórios online
+
+### Setup inicial (uma vez)
+
+```bash
+# Criar repo de relatórios
+gh repo create ux-design-crew-reports --public
+
+# Se usa GitHub Enterprise:
+gh repo create ux-design-crew-reports --public --hostname github.meli.com
+```
+
+Após isso, relatórios serão publicados automaticamente em:
+`https://<seu-usuario>.github.io/ux-design-crew-reports/`
+
+> 📁 **Sem GitHub?** Sem problema — relatórios são salvos localmente em `~/Desktop/ux-crew-reports/` e abertos no browser automaticamente.
+
+### Publicar num repo existente
+
+Se quiser usar um repo que já existe:
+
+```bash
+# Clonar o repo de destino
+git clone https://github.com/<usuario>/ux-design-crew-reports.git ~/ux-design-crew-reports
+```
+
+O compilador detecta automaticamente e publica lá.
 
 ## 🚀 Uso
 
@@ -56,24 +182,65 @@ Ou simplesmente envie uma tela, link do Figma ou descrição de problema de UX �
 - 🔄 "Revisa o fluxo de abertura de conta"
 - ✏️ "Reescreve o copy dessa tela de empty state"
 
-## 📦 Dependências
+## 🐛 Troubleshooting
 
-### ⚠️ Obrigatórias
-- **Claude Code** com modelo Opus
-- **Plugin Superpowers** (`claude plugin add superpowers@claude-plugins-official`)
+<details>
+<summary><strong>❌ "/ux-design-crew" não é reconhecido</strong></summary>
 
-### 🔌 Opcionais
-- **Plugin Figma MCP** — para análise direta de links Figma
-- **GitHub CLI (gh)** — para publicar relatórios via GitHub Pages
+1. Verifique se o instalador rodou sem erros
+2. Confirme que `~/.claude/skills/ux-design-crew/SKILL.md` existe
+3. Reinicie o Claude Code (feche e abra novamente)
+4. Verifique se o plugin Superpowers está instalado: `claude plugin list`
+</details>
 
-### 🌐 Publicar relatórios online
+<details>
+<summary><strong>❌ Agentes não são despachados / timeout</strong></summary>
+
+1. Verifique se os arquivos de agente existem em `~/.claude/agents/`:
+   ```bash
+   ls ~/.claude/agents/ux-*.md
+   ```
+2. Confirme que o modelo Opus está disponível na sua conta
+3. Se usar Sonnet, edite o `model:` no frontmatter de cada agente
+</details>
+
+<details>
+<summary><strong>❌ "gh: not logged in" ao publicar relatório</strong></summary>
 
 ```bash
-gh repo create ux-design-crew-reports --public
+gh auth login
+# Escolha GitHub.com ou Enterprise conforme sua conta
+```
+</details>
+
+<details>
+<summary><strong>❌ Push falha / permissão negada</strong></summary>
+
+1. Verifique a conta ativa: `gh auth status`
+2. Se precisa trocar: `gh auth switch`
+3. Verifique permissões do token: precisa de `repo` scope
+4. Para re-autenticar: `gh auth refresh --scopes repo`
+</details>
+
+<details>
+<summary><strong>❌ Figma MCP não funciona</strong></summary>
+
+1. Verifique se o plugin está instalado: `claude plugin list`
+2. Re-instale: `claude plugin add figma@claude-plugins-official`
+3. Sem Figma? Use screenshots — cole a imagem direto no chat
+</details>
+
+<details>
+<summary><strong>🔄 Atualizar para nova versão</strong></summary>
+
+```bash
+cd ux-design-crew
+git pull origin main
+./install.sh
 ```
 
-Relatórios serão publicados automaticamente em:
-`https://<seu-usuario>.github.io/ux-design-crew-reports/`
+O instalador faz backup dos arquivos antigos antes de sobrescrever.
+</details>
 
 ## 🔧 Customização
 
